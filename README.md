@@ -73,6 +73,7 @@ HOSTNAME=mail.example.com
 SRS_DOMAIN=srs.example.com
 SRS_SECRET=MgdMh1LeZQ776zRV7PIjxltUubgXZ29akHWe4qMch7U=
 SRS_RECIPIENTS=srs-recipient@example.com
+SRS_FORWARD_MX=mail.example2.com
 ```
 
 ## security:
