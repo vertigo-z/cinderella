@@ -328,7 +328,7 @@ process.on("SIGINT", shutdown);
 
 const SRS_DOMAIN = process.env.SRS_DOMAIN;
 const SRS_SECRET = process.env.SRS_SECRET;
-const SRS_FORWARD_MX = (process.env.SRS_FORWARD_MX || "mail.protonmail.ch,mailsec.protonmail.ch")
+const SRS_FORWARD_MX = process.env.SRS_FORWARD_MX;
   .split(",")
   .map((h) => h.trim())
   .filter(Boolean);
