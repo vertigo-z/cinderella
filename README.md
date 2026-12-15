@@ -7,6 +7,7 @@ while at least one IP must be revealed in DNS records, VPNs such as wireguard en
 * `entry.mjs` listens on port 25 for incoming mail
 * `STARTTLS` enabled by default
 * fully supports blacklists, set `BANNED_DOMAINS` env variable
+* SRS has now been added so incoming emails can be forwarded to another inbox
 * uses future-proof ESM format
 * checks SPF and responds accordingly
 * setting known domains blocks incoming mail not intended for you
@@ -61,7 +62,7 @@ WantedBy=multi-user.target
 ```
 *requires `CAP_NET_BIND_SERVICE` capability in order to bind to port 25*
 
-**example `.env` file:**
+**example `.env` file:** (change the SRS_SECRET)
 ```
 TLS_CERT=/var/mail/tls/fullchain.pem
 TLS_KEY=/var/mail/tls/privkey.pem
@@ -69,6 +70,9 @@ OUTGOING_ENABLED=1
 ALLOWED_DOMAINS=example.com,example.com,example.com
 BANNED_DOMAINS=evil.com,enemy.com
 HOSTNAME=mail.example.com
+SRS_DOMAIN=srs.example.com
+SRS_SECRET=MgdMh1LeZQ776zRV7PIjxltUubgXZ29akHWe4qMch7U=
+SRS_RECIPIENTS=srs-recipient@example.com
 ```
 
 ## security:
