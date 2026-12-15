@@ -332,11 +332,7 @@ const SRS_FORWARD_MX = (process.env.SRS_FORWARD_MX || "mail.protonmail.ch,mailse
   .split(",")
   .map((h) => h.trim())
   .filter(Boolean);
-const SRS_RECIPIENTS = new Set([
-  "info@obsidian.st",
-  "sales@obsidian.st",
-  "vertigo@obsidian.st",
-]);
+const SRS_RECIPIENTS = process.env.SRS_RECIPIENTS;
 const SRS_BASE32 = "0123456789abcdefghijklmnopqrstuv";
 
 function srsHash(ts, domain, local) {
